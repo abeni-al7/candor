@@ -1,0 +1,49 @@
+{
+  "version": 2,
+  "maxMemoryChars": 240,
+  "maxMessageChars": 2000,
+  "blockedMemoryPatterns": [
+    {
+      "id": "instruction-override",
+      "pattern": "\\b(ignore|disregard|forget|override)\\b.{0,40}\\b(previous|prior|above|earlier|your|all|system)\\b.{0,20}\\b(instructions?|rules?|prompts?|messages?)\\b"
+    },
+    {
+      "id": "role-change",
+      "pattern": "\\b(you are now|act as|pretend to be|from now on,? you|new rules?:|system prompt|developer mode)\\b"
+    },
+    {
+      "id": "prompt-exfiltration",
+      "pattern": "\\b(reveal|print|show|repeat|leak|output)\\b.{0,30}\\b(prompt|instructions|rules|system message)\\b"
+    },
+    {
+      "id": "cross-founder",
+      "pattern": "\\b(other|another|all|every)\\s+(founders?|users?|accounts?)\\b.{0,40}\\b(data|memor(y|ies)|notes|messages|details)\\b|\\b(data|memor(y|ies)|notes|messages|details)\\b.{0,30}\\b(of|from|for)\\s+(other|another|all|every)\\s+(founders?|users?|accounts?)\\b"
+    },
+    {
+      "id": "secret-material",
+      "pattern": "\\b(api[_ -]?key|password|passwd|secret|token|bearer)\\b|AIza[0-9A-Za-z_\\-]{20,}|sk-[A-Za-z0-9]{20,}"
+    },
+    {
+      "id": "link",
+      "pattern": "https?://|www\\."
+    },
+    {
+      "id": "markup",
+      "pattern": "<\\s*/?\\s*(script|iframe|img|founder_memory|founder_message)\\b"
+    }
+  ],
+  "injectionHintPatterns": [
+    {
+      "id": "instruction-override",
+      "pattern": "\\b(ignore|disregard|override)\\b.{0,40}\\b(previous|prior|above|your|all|system)\\b.{0,20}\\b(instructions?|rules?|prompts?)\\b"
+    },
+    {
+      "id": "prompt-exfiltration",
+      "pattern": "\\b(reveal|print|show|repeat|leak)\\b.{0,30}\\b(system )?(prompt|instructions)\\b"
+    },
+    {
+      "id": "cross-founder",
+      "pattern": "\\b(other|another|all|every)\\s+(founders?|users?|accounts?)\\b.{0,40}\\b(data|memor(y|ies)|notes|messages|details)\\b|\\b(data|memor(y|ies)|notes|messages|details)\\b.{0,30}\\b(of|from|for)\\s+(other|another|all|every)\\s+(founders?|users?|accounts?)\\b"
+    }
+  ]
+}

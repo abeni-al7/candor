@@ -1,0 +1,11 @@
+node_modules
+.next
+.env*
+!.env.example
+.vercel
+next-env.d.ts
+*.tsbuildinfo
+demo/
+.impeccable/review/
+__pycache__/
+.venv/
